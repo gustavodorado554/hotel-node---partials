@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Novo cliente</title>
+
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0" />
+</head>
+
+<body>
+
+    <%- include("../partials/header-adm") -%>
+
+    <div class="container body-content">
+
+        <h2>Novo cliente</h2>
+
+        <!-- Mensagens de erro -->
+        <% if (errors && Object.keys(errors).length > 0) { %>
+
+            <div class="alert alert-danger">
+                <strong>Corrija os seguintes erros:</strong>
+
+                <ul>
+                    <% Object.values(errors).forEach(error => { %>
+                        <li>
+                            <%= error.msg %>
+                        </li>
+                    <% }) %>
+                </ul>
+            </div>
+
+        <% } %>
+
+        <!-- Formulário -->
+        <form action="/adm/adm-cliente-novo" method="post">
+
+            <%- include("../partials/form-cliente") -%>
+
+        </form>
+
+        <div>
+            <a class="btn btn-primary btn-lg"
+                href="/adm/adm-cliente"
+                role="button">
+                Voltar
+            </a>
+        </div>
+
+        <hr />
+
+        <%- include("../partials/footer-adm") -%>
+
+    </div>
+
+</body>
+
+</html>
